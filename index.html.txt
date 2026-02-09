@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>BO2 1v1 Leaderboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: radial-gradient(circle at top, #1a1a1a, #000);
+      color: #fff;
+    }
+
+    header {
+      text-align: center;
+      padding: 25px 10px;
+      border-bottom: 2px solid #ff8800;
+    }
+
+    header h1 {
+      margin: 0;
+      color: #ff8800;
+      letter-spacing: 2px;
+    }
+
+    header p {
+      margin-top: 5px;
+      font-size: 14px;
+      color: #bbb;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 0 15px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    thead {
+      background: #111;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: center;
+      border-bottom: 1px solid #222;
+    }
+
+    th {
+      color: #ff8800;
+      font-size: 14px;
+      text-transform: uppercase;
+    }
+
+    tbody tr:nth-child(1) { background: rgba(255, 136, 0, 0.15); }
+    tbody tr:nth-child(2) { background: rgba(192, 192, 192, 0.15); }
+    tbody tr:nth-child(3) { background: rgba(205, 127, 50, 0.15); }
+
+    footer {
+      text-align: center;
+      margin: 30px 0;
+      font-size: 12px;
+      color: #666;
+    }
+
+    @media (max-width: 600px) {
+      th, td {
+        font-size: 12px;
+        padding: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>BLACK OPS 2 — 1v1 LEADERBOARD</h1>
+  <p>Best of 3 • Nuketown / Raid • Screenshot Proof Required</p>
+</header>
+
+<div class="container">
+  <table id="leaderboard">
+    <thead>
+      <tr>
+        <th>Rank</th>
+        <th>Player</th>
+        <th>Wins</th>
+        <th>Losses</th>
+        <th>Win %</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Edit player stats here -->
+      <tr>
+        <td></td>
+        <td>PlayerOne</td>
+        <td>12</td>
+        <td>3</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td></td>
+        <td>PlayerTwo</td>
+        <td>9</td>
+        <td>4</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td></td>
+        <td>PlayerThree</td>
+        <td>7</td>
+        <td>6</td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<footer>
+  © BO2 1v1 Leaderboard • Updated manually by admins
+</footer>
+
+<script>
+  const table = document.querySelector("#leaderboard tbody");
+  const rows = Array.from(table.rows);
+
+  rows.forEach(row => {
+    const wins = parseInt(row.cells[2].innerText);
+    const losses = parseInt(row.cells[3].innerText);
+    const total = wins + losses;
+    const winPercent = total === 0 ? 0 : ((wins / total) * 100).toFixed(1);
+    row.cells[4].innerText = winPercent + "%";
+  });
+
+  rows.sort((a, b) => {
+    return parseInt(b.cells[2].innerText) - parseInt(a.cells[2].innerText);
+  });
+
+  rows.forEach((row, index) => {
+    row.cells[0].innerText = index + 1;
+    table.appendChild(row);
+  });
+</script>
+
+</body>
+</html>
